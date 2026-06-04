@@ -1,0 +1,96 @@
+package aaajakoworkshop9;
+
+import java.io.*;
+import java.util.*;
+
+public class StudentCSVHandler {
+    String firstName;
+    String lastName;
+    String address;
+    String contactNumber;
+    String semester;
+
+    public StudentCSVHandler(String firstName, String lastName, String address, String contactNumber, String semester) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.address = address;
+        this.contactNumber = contactNumber;
+        this.semester = semester;
+    }
+
+    // Convert student to CSV format
+    public String toCSV() {
+        return firstName + "," + lastName + "," + address + "," + contactNumber + "," + semester;
+    }
+}
+
+public class StudentCSVHandler {
+    static final String CSV_FILE = "students.csv";
+
+    // Write student data to CSV
+    public static void writeStudentsToCSV(List<StudentCSVHandler> students) {
+        try (PrintWriter writer = new PrintWriter(new FileWriter(CSV_FILE))) {
+            // Write headers
+            writer.println("FIRST_NAME,LAST_NAME,ADDRESS,CONTACT_NUMBER,SEMESTER");
+
+            for (StudentCSVHandler s : students) {
+                writer.println(s.toCSV());
+            }
+            System.out.println("Student data written to " + CSV_FILE);
+        } catch (IOException e) {
+            System.out.println("Error writing to CSV: " + e.getMessage());
+        }
+    }
+
+    // Read CSV and export each column to its own text file
+    public static void exportCSVToTextFiles() {
+        try (BufferedReader reader = new BufferedReader(new FileReader(CSV_FILE))) {
+            String headerLine = reader.readLine();
+            if (headerLine == null) {
+                System.out.println("CSV file is empty.");
+                return;
+            }
+
+            String[] headers = headerLine.split(",");
+            List<List<String>> columns = new ArrayList<>();
+            for (int i = 0; i < headers.length; i++) {
+                columns.add(new ArrayList<>());
+            }
+
+            String line;
+            while ((line = reader.readLine()) != null) {
+                String[] values = line.split(",", -1); // -1 to include empty fields
+                for (int i = 0; i < values.length; i++) {
+                    columns.get(i).add(values[i]);
+                }
+            }
+
+            // Write each column to separate text file
+            for (int i = 0; i < headers.length; i++) {
+                try (PrintWriter writer = new PrintWriter(new FileWriter(headers[i].trim() + ".txt"))) {
+                    for (String value : columns.get(i)) {
+                        writer.println(value);
+                    }
+                }
+            }
+
+            System.out.println("Data successfully exported to individual text files.");
+        } catch (IOException e) {
+            System.out.println("Error reading CSV: " + e.getMessage());
+        }
+    }
+
+    // Sample user input simulation
+    public static void main(String[] args) {
+        // Sample data - You can modify this to take input using Scanner
+        List<StudentCSVHandler> students = new ArrayList<>();
+        students.add(new StudentCSVHandler("John", "Doe", "123 Main St, Anytown USA", "555-1234", "Fall 2023"));
+        students.add(new StudentCSVHandler("Jane", "Smith", "456 Oak Rd, Somecity NY", "555-5678", "Spring 2024"));
+        students.add(new StudentCSVHandler("Michael", "Johnson", "789 Elm Blvd, Othertown CA", "555-9012", "Summer 2023"));
+        students.add(new StudentCSVHandler("Emily", "Williams", "321 Maple Ave, Somewhere FL", "555-3456", "Fall 2024"));
+        students.add(new StudentCSVHandler("David", "Brown", "654 Pine St, Anycity TX", "555-7890", "Spring 2023"));
+
+        writeStudentsToCSV(students);
+        exportCSVToTextFiles();
+    }
+}

@@ -1,0 +1,62 @@
+//Write a program to take the student information from the user and write the content to the csv file. The student class should have the following attributes.
+
+//a. firstName, lastName, address, contactNumber, semester
+package aaajakoworkshop9;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.util.Scanner;
+
+class Student {
+    String firstName;
+    String lastName;
+    String address;
+    String contactNumber;
+    int semester;
+
+    public Student(String firstName, String lastName, String address, String contactNumber, int semester) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.address = address;
+        this.contactNumber = contactNumber;
+        this.semester = semester;
+    }
+
+    public String toCSV() {
+        return firstName + "," + lastName + "," + address + "," + contactNumber + "," + semester;
+    }
+
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Enter First Name: ");
+        String firstName = scanner.nextLine();
+
+        System.out.print("Enter Last Name: ");
+        String lastName = scanner.nextLine();
+
+        System.out.print("Enter Address: ");
+        String address = scanner.nextLine();
+
+        System.out.print("Enter Contact Number: ");
+        String contactNumber = scanner.nextLine();
+
+        System.out.print("Enter Semester: ");
+        int semester = scanner.nextInt();
+
+        Student student = new Student(firstName, lastName, address, contactNumber, semester);
+
+        try {
+            FileWriter writer = new FileWriter("students.csv", true); 
+            writer.append(student.toCSV());
+            writer.append("\n"); 
+            writer.close();
+            System.out.println("Student information saved to students.csv");
+        } catch (IOException e) {
+            System.out.println("An error occurred while writing to the file.");
+            e.printStackTrace();
+        }
+
+        scanner.close();
+    }
+}

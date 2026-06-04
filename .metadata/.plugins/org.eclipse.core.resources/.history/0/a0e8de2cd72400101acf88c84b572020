@@ -1,0 +1,77 @@
+//You have the text file with the given number range from 1 to 10. Each number is separated by space in between. Write the program to read the number from the text file then write the odd number into odd.txt file and even number into even.txt file. The program should have the following methods.
+//a. public List<Integer> read(String filePath);
+//b. public List<Integer> getEven(List<Integer> numbers);
+//c. public List<Integer> getOdd(List<Integer> numbers);
+//d. public void write(List<Integer> numbers, String filePath);
+
+//package aaajakoworkshop9;
+//import java.io.*;
+//import java.util.ArrayList;
+//import java.util.List;
+//import java.util.Scanner;
+//
+//public class OddEvenFileSeparator {
+//
+//    // a. Read numbers from a file
+//    public List<Integer> read(String filePath) {
+//        List<Integer> numbers = new ArrayList<>();
+//        try (Scanner scanner = new Scanner(new File(filePath))) {
+//            while (scanner.hasNextInt()) {
+//                numbers.add(scanner.nextInt());
+//            }
+//        } catch (IOException e) {
+//            e.printStackTrace();
+//        }
+//        return numbers;
+//    }
+//
+//    // b. Get even numbers from the list
+//    public List<Integer> getEven(List<Integer> numbers) {
+//        List<Integer> evenNumbers = new ArrayList<>();
+//        for (int num : numbers) {
+//            if (num % 2 == 0) {
+//                evenNumbers.add(num);
+//            }
+//        }
+//        return evenNumbers;
+//    }
+//
+//    // c. Get odd numbers from the list
+//    public List<Integer> getOdd(List<Integer> numbers) {
+//        List<Integer> oddNumbers = new ArrayList<>();
+//        for (int num : numbers) {
+//            if (num % 2 != 0) {
+//                oddNumbers.add(num);
+//            }
+//        }
+//        return oddNumbers;
+//    }
+//
+//    // d. Write numbers to a file
+//    public void write(List<Integer> numbers, String filePath) {
+//        try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath))) {
+//            for (int num : numbers) {
+//                writer.write(num + " ");
+//            }
+//        } catch (IOException e) {
+//            e.printStackTrace();
+//        }
+//    }
+//
+//    public static void main(String[] args) {
+//        OddEvenFileSeparator separator = new OddEvenFileSeparator();
+//        
+//        String inputFile = "numbers.txt"; // Input file with numbers 1 to 10 separated by space
+//        String oddFile = "odd.txt";
+//        String evenFile = "even.txt";
+//
+//        List<Integer> numbers = separator.read(inputFile);
+//        List<Integer> evenNumbers = separator.getEven(numbers);
+//        List<Integer> oddNumbers = separator.getOdd(numbers);
+//
+//        separator.write(evenNumbers, evenFile);
+//        separator.write(oddNumbers, oddFile);
+//
+//        System.out.println("Odd and even numbers have been separated and written to files successfully.");
+//    }
+//}
