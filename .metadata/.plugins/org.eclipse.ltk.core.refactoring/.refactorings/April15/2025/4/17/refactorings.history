@@ -1,4 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<session version="1.0">
-<refactoring comment="Rename package &apos;ajakotutorialandworkshop&apos; to &apos;ajakotutorial&apos;&#x0D;&#x0A;- Original project: &apos;April15&apos;&#x0D;&#x0A;- Original element: &apos;April15/src/ajakotutorialandworkshop&apos;&#x0D;&#x0A;- Renamed element: &apos;April15/src/ajakotutorial&apos;&#x0D;&#x0A;- Update references to refactored element&#x0D;&#x0A;- Update fully qualified names in &apos;*&apos; files&#x0D;&#x0A;- Update textual occurrences in comments and strings" description="Rename package &apos;ajakotutorialandworkshop&apos;" flags="589830" hierarchical="false" id="org.eclipse.jdt.ui.rename.package" input="/src&lt;ajakotutorialandworkshop" name="ajakotutorial" patterns="*" qualified="true" references="true" stamp="1745580572292" textual="false" version="1.0"/>
-</session>

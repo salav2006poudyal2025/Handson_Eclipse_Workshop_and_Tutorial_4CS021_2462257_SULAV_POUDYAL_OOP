@@ -1,8 +1,0 @@
-package aaajakotutorial;
-abstract class Parent {abstract void message ();}
-class ChildClass1 extends Parent{
-	void messsage{} { system.out.print.ln("sub class first");}
-}
-class ChildClass2 extends Parent
-
-public class Task1 {
